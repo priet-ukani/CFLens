@@ -1,54 +1,94 @@
-<h1 align="center" id="title">CFLens: See beyond the Code</h1>
+# CFLens — See Beyond the Code
 
-<p id="description">CFLens is a comprehensive data visualization tool designed to analyze and visualize various aspects of the competitive programming platform Codeforces. This project leverages the Codeforces API and other online sources to provide insightful visualizations that help users understand trends performance metrics and problem distributions on Codeforces.</p>
+CFLens is an interactive analytics and data-visualization project for exploring competitive programming performance on Codeforces. It combines React, D3 and Nivo to turn contest, submission and problem-set data into visual stories.
 
-<p align="center"><img src="https://img.shields.io/github/contributors/priet-ukani/CFlens" alt="shields"><img src="https://img.shields.io/github/stars/priet-ukani/CFLens" alt="shields"></p>
+## What it explores
 
-<h2>🚀 Demo</h2>
+- **Contest rank journey:** compare participant rankings across a two-hour contest.
+- **Submission activity:** inspect a year of daily submissions and verdict breakdowns.
+- **Contest solve funnel:** visualize how participant counts change as problem difficulty increases.
+- **Language and verdict mix:** compare accepted, wrong-answer, time-limit and compilation-error submissions across languages.
+- **Problem tags and distributions:** explore tag-level statistics and contest/problem-set patterns through the included static visualizations and data assets.
+- **Geographic and organization views:** inspect rating statistics by country and organization.
 
-[Demo Video](https://youtu.be/XUV7kDNnT7Q)
+The project includes historical snapshots and precomputed data. Not every visualization is connected to a live Codeforces API request, so displayed results should be read as the dataset snapshot described by each chart rather than as a live account dashboard.
 
-<h2>Project Screenshots:</h2>
+## Preview
 
-<img src="images/Homepage.png" alt="project-screenshot" width="800" height="450/">
+The React application presents the main interactive charts in a responsive analytics workspace. A project walkthrough is available in the [demo video](https://youtu.be/XUV7kDNnT7Q).
 
-  
-<h2>🧐 Features</h2>
+## Technology
 
-Here're some of the project's best features:
+- React 18 and Create React App
+- D3.js
+- Nivo charts: bump, calendar/time-range, funnel and radial bar
+- JavaScript, HTML and CSS
+- Python data-preparation scripts
 
-*   Race Bar Chart: Displays the ratings of top coders over time with dynamic visualization showing top 10 coders and interactive elements.
-*   Donut Chart: Shows the distribution of problems across different tags on Codeforces with options to view all tags or only the top 10 tags and interactive tooltips.
-*   Choropleth Map: Visualizes the rating statistics of users from different countries displaying average and maximum ratings by country with interactive map elements and detailed views of top organizations.
-*   Line Chart: Compares the ratings of two users over time with user input to select users interactive elements for exact rating display and legends for differentiation.
-*   Radar Chart: Shows the time distribution of solves in a contest with user input for contest ID and usernames displaying time spent on each problem as a percentage and interactive features.
-*   Bump Chart: Displays the relative ratings of friends in a contest showing data for 9 users tracking changes at 15-minute intervals and including interactive elements.
-*   Heatmap: Visualizes the daily submission data of a user showing the number of submissions per day on a calendar with interactive elements displaying submission details and a legend for color mapping.
-*   Funnel Chart: Shows submission statistics of a contest displaying the number of users who solved 1 2 3 etc. problems with interactive elements and a color gradient.
-*   Radial Bar Chart: Displays the submission language data of a user showing the number of submissions made in each programming language breaking down submissions by verdicts and including interactive elements and a legend.
+## Repository structure
 
-<h2>🛠️ Installation Steps:</h2>
+~~~text
+.
+├── cflens/
+│   ├── public/
+│   │   ├── Data/             # Precomputed country, organization and rating data
+│   │   ├── css/              # Legacy static visualization assets
+│   │   ├── js/               # Static chart scripts and prepared JSON/CSV data
+│   │   └── index.html        # Static-site entry point
+│   ├── src/
+│   │   ├── components/       # Reusable Nivo chart components
+│   │   ├── App.js            # React analytics dashboard
+│   │   ├── App.css           # Dashboard visual system
+│   │   └── index.js
+│   ├── package.json
+│   └── package-lock.json
+├── README.md
+└── images/                   # Project screenshots
+~~~
 
-<p>1. Install the dependencies for the React app.</p>
+## Run locally
 
-```
-npm install
-```
+Requires Node.js 18 or later.
 
-<p>2. Start the react app.</p>
-
-```
+~~~bash
+cd cflens
+npm ci
 npm start
-```
+~~~
 
-  
-  
-<h2>💻 Built with</h2>
+Open [http://localhost:3000](http://localhost:3000).
 
-Technologies used in the project:
+Create a production build:
 
-*   React JS
-*   D3 JS
-*   Python
-*   HTML
-*   JS
+~~~bash
+npm run build
+~~~
+
+## Data and provenance
+
+The repository retains precomputed contest, rating, tag and submission datasets used by the original visualizations. Some data files are large because they preserve the original project snapshots. Do not interpret these snapshots as real-time values; refresh them through the corresponding data-preparation workflow when updating the project.
+
+The React chart components use static sample datasets in several places. A future data refresh should record the Codeforces API endpoint, retrieval date, user/contest scope, and transformation script alongside each generated file.
+
+## Quality checks
+
+GitHub Actions installs the locked npm dependencies and builds the React app on every push and pull request.
+
+~~~bash
+npm ci
+npm run build
+~~~
+
+## Roadmap
+
+- [ ] Replace remaining hard-coded chart data with typed data adapters and documented snapshots.
+- [ ] Add an optional Codeforces handle input and a server-side API proxy with rate limiting.
+- [ ] Add loading, empty and API-error states to user-driven visualizations.
+- [ ] Add date-range and contest filters shared across charts.
+- [ ] Consolidate legacy static D3 pages into the React app or archive them clearly.
+- [ ] Migrate from Create React App to Vite after verifying the chart dependencies and deployment workflow.
+- [ ] Add unit tests for data transforms and chart input validation.
+
+## Demo
+
+[Watch the CFLens walkthrough](https://youtu.be/XUV7kDNnT7Q).
