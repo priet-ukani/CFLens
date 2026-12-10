@@ -90,27 +90,12 @@ const data=[
     }
   ];
 
-  var screenWidth = window.screen.width;
-  var screenHeight = window.screen.height;
-  
-//   dynamic 
-// var chart_width=((screenWidth*40)/100)
-// var chart_height=(chart_width)
-
-// static 
- var chart_width=450;
- var chart_height=450;
+  const chart_width = 450;
+const chart_height = 450;
 
 const MyResponsiveRadialBar = () => (
-    <div 
-    style={{
-      width: chart_width,
-      margin: "0 auto",
-      height: chart_height,
-      backgroundColor: "transparent",
-    }}
-    >
-  <ResponsiveRadialBar
+  <div className="cf-chart-frame-inner">
+    <ResponsiveRadialBar
     data={data}
     valueFormat=">-.2f"
     padding={0.35}

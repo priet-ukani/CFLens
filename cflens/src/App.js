@@ -1,82 +1,94 @@
-import React from 'react';
-import './App.css';
-import BumpChart from './components/bumpchart'; // Importing the BumpChart component
-import TimeRangeChart from './components/TimeRangeChart'; 
-import Funnel from './components/Funnel'; 
-import MyResponsiveRadialBar from './components/MyResponsiveRadialBar';
+import React from "react";
+import "./App.css";
+import BumpChart from "./components/bumpchart";
+import TimeRangeChart from "./components/TimeRangeChart";
+import Funnel from "./components/Funnel";
+import MyResponsiveRadialBar from "./components/MyResponsiveRadialBar";
 
-var screenWidth = window.screen.width;
-var screenHeight = window.screen.height;
-
+const insights = [
+  {
+    number: "01",
+    title: "Contest rank movement",
+    description: "Compare how participants move through the standings during a live contest.",
+    component: <BumpChart />,
+    wide: true
+  },
+  {
+    number: "02",
+    title: "Submission activity",
+    description: "Explore daily submission volume and verdict patterns across the year.",
+    component: <TimeRangeChart />,
+    wide: true
+  },
+  {
+    number: "03",
+    title: "Contest solve funnel",
+    description: "See how the participant pool narrows as problem difficulty increases.",
+    component: <Funnel />
+  },
+  {
+    number: "04",
+    title: "Language and verdict mix",
+    description: "Compare accepted, wrong-answer, time-limit and compilation outcomes by language.",
+    component: <MyResponsiveRadialBar />
+  }
+];
 
 function App() {
   return (
-    <div>
-        <center>
+    <main className="cf-insights">
+      <section className="cf-insights-heading">
+        <div className="cf-kicker">CFLENS / INSIGHTS</div>
+        <div className="cf-heading-row">
+          <div>
+            <h1>Read the patterns <span>behind the code.</span></h1>
+            <p>
+              A closer look at contest performance, submission habits and the choices
+              competitive programmers make.
+            </p>
+          </div>
+          <a className="cf-video-link" href="https://youtu.be/XUV7kDNnT7Q" target="_blank" rel="noreferrer">
+            Watch the walkthrough <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
 
-      <div className="row1">
-            <br />
-        <h1>Comparision of users over 2 hours of Contest</h1>
-        <p>
-            The chart below shows the relative ranking of different users
-            over a span of 2 hours during the contest. Data points are shown every 15 minutes. 
-        </p>
-        <div className="chart-container">
-            <BumpChart /> 
-        </div>
-      </div>
-      <br /><br /><br />
-      <div className="row1">
-            <br />
-        <h1>Submission History of a User over a Year (2023)</h1>
-        <p>
-            The chart below shows the submission history of a user(prietukani) over a year. 
-            The color intensity of a cell represents the number of submissions made on that day.
-            <br />
-            Hover on a day to know more about the submissions made on that day.
-        </p>
-        <div className="chart-container">
-            <TimeRangeChart /> 
-        </div>
-      </div>      
-      <br /><br />
-      <div className="row1">
-            <br />
-        <h1>Contest Submission Analysis</h1>
-        <p>
-            This chart shows the relative difficulty of different problems in a contest progressively. 
-            <br />
-            Number of Participants to number of people who submitted the solution for each problem is shown in the chart.
-        </p>
-        <div className="chart-container">
-            <Funnel /> 
-        </div>
-      </div>
-           <div className="row1">
-            <br />
-        <h1>Submission Language Analysis</h1>
-        <br />
-        <p>
-            This chart shows the comparision of the most used 4 programming languages in the contests. Splitting of Submission based on verdict is also shown in the chart. 
-                    </p>
-        <p>
+      <section className="cf-insights-grid" aria-label="Interactive Codeforces visualizations">
+        {insights.map((insight) => (
+          <article
+            className={insight.wide ? "cf-insight-card cf-insight-card-wide" : "cf-insight-card"}
+            key={insight.number}
+          >
+            <div className="cf-card-heading">
+              <span className="cf-card-number">{insight.number}</span>
+              <div>
+                <h2>{insight.title}</h2>
+                <p>{insight.description}</p>
+              </div>
+            </div>
+            <div className="cf-chart-frame">{insight.component}</div>
+          </article>
+        ))}
+      </section>
 
-            This chart shows that most TLE's occur in Python language while C++ is the most used language in Competetive Programming. 
-        </p>
-        <div className="chart-container">
-            <MyResponsiveRadialBar /> 
+      <section className="cf-demo-panel">
+        <div>
+          <span className="cf-kicker">PROJECT WALKTHROUGH</span>
+          <h2>See CFLens in action.</h2>
+          <p>Explore the complete project demonstration and the ideas behind each visualization.</p>
         </div>
-      </div>
-      <div className="row1">
-            <br />
-            <br /><br /><br />
-        <h1>Demonstation Video</h1>
-        <br /><br />
-        <iframe width={screenWidth*0.6} height={screenWidth*0.36} src="https://www.youtube.com/embed/XUV7kDNnT7Q" title="CF Lens | Complete Codeforces Visualiser | Data Visualisation Project |" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <br /><br /><br /><br /><br /><br />
+        <div className="cf-video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/XUV7kDNnT7Q"
+            title="CFLens project demonstration"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
         </div>
-        </center>
-    </div>
+      </section>
+    </main>
   );
 }
 

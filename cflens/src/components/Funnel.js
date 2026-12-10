@@ -38,24 +38,8 @@ const data=[
       "label": "Solved Five Problems"
     }
   ]
-  var screenWidth = window.screen.width;
-  var screenHeight = window.screen.height;
-  var funnWidth=(screenWidth*90)/100;
-  var funnHeight=(screenHeight*35)/100;
-  if (screenWidth > 900) {
-    funnWidth=(screenWidth*50)/100;
-    funnHeight=(screenHeight*60)/100;
-  }
-  
-const Funnel = () => (
-  <div 
-  style={{
-    width: funnWidth,
-    margin: "0 auto",
-    height: funnHeight,
-    backgroundColor: "transparent",
-  }}
-  >
+  const Funnel = () => (
+  <div className="cf-chart-frame-inner">
     <ResponsiveFunnel
         data={data}
         margin={{ top: 20, right: 20, bottom: 20, left: 20 }}
