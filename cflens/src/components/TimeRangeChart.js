@@ -2516,101 +2516,48 @@ const data=[
     }
 ]
 
-const TimeRangeChart = () => {
-    var itemHeight = window.screen.width > 500 ? 160 : 50;
-    var temp_height = window.screen.width > 500 ? '500px' : '180px';
-    var width_per = window.screen.width > 500 ? '95%' : '108%';
-    var margin_lef= window.screen.width > 500 ? 40 : 10;
-    var temp_bottom = window.screen.width > 768 ? 20 : 100;
-    console.log("INNER",window.screen.width);
-    if (window.screen.width < 820 && window.screen.width > 500)
-    {
-        console.log("OK");
-        temp_height = '300px';
-    }
-    // if (window.screen.width > 600)
-    //  temp_bottom= 1000 
-    return (
-    <div style={{ width: width_per, height: temp_height, backgroundColor: 'transparent' }}>
-      <ResponsiveTimeRange
-       data={data}
-       from="2023-01-01"
-       to="2023-12-30"
-       emptyColor="#eeeeee"
-       colors={['#fbd1ca', '#f8a89b', '#f57d69', '#f26149', '#f03e21']}
-       minValue={0}
-       maxValue={20}
-       margin={{ top: 40, right: 40, bottom: temp_bottom, left: margin_lef }}
-       monthLegendOffset={14}
-       weekdayLegendOffset={77}
-       dayRadius={8}
-       dayBorderColor="#e7dada"
-       tooltip={({ day, value, color, verdicts }) => (
-          <div>
-            <div
-              style={{
-                display: 'flex',
-                background: 'white',
-                alignItems: 'center',
-                borderRadius: '2px',
-                boxShadow: '0 1px 2px rgba(0, 0, 0, 0.25)',
-                padding: '5px 9px',
-              }}
-            >
-              <span
-                style={{
-                  width: 12,
-                  minWidth: 12,
-                  height: 270,
-                  minHeight: 12,
-                  backgroundColor: color,
-                  marginRight: 7,
-                }}
-              />
-              <span>
-                {day} : <strong>{value}</strong>
-                <br />
-                <div>
-                  AC: <div className="bar" style={{ width: `${(verdicts.OK || 0) * 8}px`, backgroundColor: '#65a637' }}>{verdicts.OK || 0}</div>
-                </div>
-                <div>
-                  WA: <div className="bar" style={{ width: `${(verdicts.WRONG_ANSWER || 0) * 8}px`, backgroundColor: '#ff0000' }}>{verdicts.WRONG_ANSWER || 0}</div>
-                </div>
-                <div>
-                  RTE: <div className="bar" style={{ width: `${(verdicts.RUNTIME_ERROR || 0) * 8}px`, backgroundColor: '#9da6a8' }}>{verdicts.RUNTIME_ERROR || 0}</div>
-                </div>
-                <div>
-                  TLE: <div className="bar" style={{ width: `${(verdicts.TIME_LIMIT_EXCEEDED || 0) * 8}px`, backgroundColor: '#2d8ed2' }}>{verdicts.TIME_LIMIT_EXCEEDED || 0}</div>
-                </div>
-                <div>
-                  CE: <div className="bar" style={{ width: `${(verdicts.COMPILATION_ERROR || 0) * 8}px`, backgroundColor: '#b0dd3f' }}>{verdicts.COMPILATION_ERROR || 0}</div>
-                </div>
-              </span>
-             
-            </div>
-          </div>
-        )}
-       legends={[
-          {
-            anchor: 'bottom',
-            direction: 'row',
-            justify: false,
-            itemCount: 4,
-            itemWidth: 42,
-            itemHeight: itemHeight,
-            itemsSpacing: 14,
-            itemDirection: 'left-to-right',
-            translateX: 0,
-            translateY: -90,
-            symbolSize: 24
-          }
-       ]}
-       onClick={(data) => {
-          console.log(data);
-       }}
-      />
-    </div>
-  );
-};
-  
+const TimeRangeChart = () => (
+  <div className="cf-chart-frame-inner cf-time-range">
+    <ResponsiveTimeRange
+      data={data}
+      from="2023-01-01"
+      to="2023-12-30"
+      emptyColor="#263548"
+      colors={["#b9e7d7", "#86d2b9", "#5fb99d", "#3a947e", "#246b5d"]}
+      minValue={0}
+      maxValue={20}
+      margin={{ top: 25, right: 20, bottom: 70, left: 28 }}
+      monthLegendOffset={14}
+      weekdayLegendOffset={45}
+      dayRadius={4}
+      dayBorderColor="#304255"
+      tooltip={({ day, value, color, verdicts = {} }) => (
+        <div className="cf-calendar-tooltip">
+          <strong>{day}</strong>
+          <span>{value} submissions</span>
+          <div><i style={{ background: color }} /> Accepted: {verdicts.OK || 0}</div>
+          <div><i style={{ background: "#e27c7c" }} /> Wrong answer: {verdicts.WRONG_ANSWER || 0}</div>
+          <div><i style={{ background: "#7fa8d9" }} /> Time limit: {verdicts.TIME_LIMIT_EXCEEDED || 0}</div>
+          <div><i style={{ background: "#9ca8b7" }} /> Runtime error: {verdicts.RUNTIME_ERROR || 0}</div>
+        </div>
+      )}
+      legends={[
+        {
+          anchor: "bottom",
+          direction: "row",
+          justify: false,
+          itemCount: 4,
+          itemWidth: 42,
+          itemHeight: 14,
+          itemsSpacing: 10,
+          itemDirection: "left-to-right",
+          translateX: 0,
+          translateY: 28,
+          symbolSize: 12
+        }
+      ]}
+    />
+  </div>
+);
+
 export default TimeRangeChart;
