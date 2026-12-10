@@ -120,19 +120,9 @@ const data = [
     ],
   },
 ];
-var screenWidth = window.screen.width;
-var screenHeight = window.screen.height;
-
 const BumpChart = () => (
   
-  <div
-    style={{
-      width: (screenWidth*90)/100,
-      margin: "0 auto",
-      height: (screenHeight*35)/100,
-      backgroundColor: "transparent",
-    }}
-  >
+  <div className="viz-frame bump-frame">
 
 
     <ResponsiveBump

@@ -1,81 +1,115 @@
-import React from 'react';
-import './App.css';
-import BumpChart from './components/bumpchart'; // Importing the BumpChart component
-import TimeRangeChart from './components/TimeRangeChart'; 
-import Funnel from './components/Funnel'; 
-import MyResponsiveRadialBar from './components/MyResponsiveRadialBar';
+import React from "react";
+import "./App.css";
+import BumpChart from "./components/bumpchart";
+import TimeRangeChart from "./components/TimeRangeChart";
+import Funnel from "./components/Funnel";
+import MyResponsiveRadialBar from "./components/MyResponsiveRadialBar";
 
-var screenWidth = window.screen.width;
-var screenHeight = window.screen.height;
-
+const visualizations = [
+  {
+    number: "01",
+    title: "Contest rank journey",
+    description: "Compare how participant rankings move throughout a two-hour contest.",
+    component: <BumpChart />,
+    className: "chart-wide"
+  },
+  {
+    number: "02",
+    title: "Submission activity",
+    description: "Explore a year of practice activity. Hover over a day to inspect submission counts and verdicts.",
+    component: <TimeRangeChart />,
+    className: "chart-wide"
+  },
+  {
+    number: "03",
+    title: "Contest solve funnel",
+    description: "See how the number of participants narrows as problem difficulty increases.",
+    component: <Funnel />,
+    className: ""
+  },
+  {
+    number: "04",
+    title: "Language and verdict mix",
+    description: "Compare accepted, wrong-answer, TLE and compilation-error submissions across languages.",
+    component: <MyResponsiveRadialBar />,
+    className: ""
+  }
+];
 
 function App() {
   return (
-    <div>
-        <center>
+    <div className="app-shell">
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="CFLens home">
+          <span className="brand-mark">CF</span>
+          <span>CFLens<span className="brand-dot">.</span></span>
+        </a>
+        <nav className="main-nav" aria-label="Main navigation">
+          <a href="#visualizations">Visualizations</a>
+          <a href="#about">About</a>
+          <a href="https://codeforces.com/" target="_blank" rel="noreferrer">Codeforces ↗</a>
+        </nav>
+        <a className="header-link" href="https://github.com/priet-ukani/CFLens" target="_blank" rel="noreferrer">View source <span>↗</span></a>
+      </header>
 
-      <div className="row1">
-            <br />
-        <h1>Comparision of users over 2 hours of Contest</h1>
-        <p>
-            The chart below shows the relative ranking of different users
-            over a span of 2 hours during the contest. Data points are shown every 15 minutes. 
-        </p>
-        <div className="chart-container">
-            <BumpChart /> 
-        </div>
-      </div>
-      <br /><br /><br />
-      <div className="row1">
-            <br />
-        <h1>Submission History of a User over a Year (2023)</h1>
-        <p>
-            The chart below shows the submission history of a user(prietukani) over a year. 
-            The color intensity of a cell represents the number of submissions made on that day.
-            <br />
-            Hover on a day to know more about the submissions made on that day.
-        </p>
-        <div className="chart-container">
-            <TimeRangeChart /> 
-        </div>
-      </div>      
-      <br /><br />
-      <div className="row1">
-            <br />
-        <h1>Contest Submission Analysis</h1>
-        <p>
-            This chart shows the relative difficulty of different problems in a contest progressively. 
-            <br />
-            Number of Participants to number of people who submitted the solution for each problem is shown in the chart.
-        </p>
-        <div className="chart-container">
-            <Funnel /> 
-        </div>
-      </div>
-           <div className="row1">
-            <br />
-        <h1>Submission Language Analysis</h1>
-        <br />
-        <p>
-            This chart shows the comparision of the most used 4 programming languages in the contests. Splitting of Submission based on verdict is also shown in the chart. 
-                    </p>
-        <p>
+      <main id="top">
+        <section className="hero">
+          <div className="hero-copy">
+            <div className="eyebrow"><span className="status-dot"></span> COMPETITIVE PROGRAMMING ANALYTICS</div>
+            <h1>See the patterns<br />behind <em>every solve.</em></h1>
+            <p className="hero-description">A visual exploration of Codeforces performance — from contest momentum and submission habits to problem difficulty and language trends.</p>
+            <div className="hero-actions">
+              <a className="button-primary" href="#visualizations">Explore visualizations <span>↓</span></a>
+              <a className="button-quiet" href="https://youtu.be/XUV7kDNnT7Q" target="_blank" rel="noreferrer">Watch project demo ↗</a>
+            </div>
+            <div className="hero-footnote"><span>BUILT WITH D3 · REACT · NIVO</span><span>DATA STORYTELLING FOR PROBLEM SOLVERS</span></div>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            <div className="art-grid"></div>
+            <div className="art-ring ring-one"></div>
+            <div className="art-ring ring-two"></div>
+            <div className="art-core">CF<span>⌁</span></div>
+            <div className="art-label label-top">RATING / TREND</div>
+            <div className="art-label label-bottom">SOLVE · LEARN · REPEAT</div>
+            <div className="art-line line-one"></div>
+            <div className="art-line line-two"></div>
+          </div>
+        </section>
 
-            This chart shows that most TLE's occur in Python language while C++ is the most used language in Competetive Programming. 
-        </p>
-        <div className="chart-container">
-            <MyResponsiveRadialBar /> 
-        </div>
-      </div>
-      <div className="row1">
-            <br />
-            <br /><br /><br />
-        <h1>Demonstation Video</h1>
-        <br /><br />
-        <iframe width={screenWidth*0.6} height={screenWidth*0.36} src="https://www.youtube.com/embed/XUV7kDNnT7Q" title="CF Lens | Complete Codeforces Visualiser | Data Visualisation Project |" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <br /><br /><br /><br /><br /><br />
-        </div>
-        </center>
+        <section className="insight-strip" aria-label="What CFLens explores">
+          <div><strong>09</strong><span>Visualization concepts</span></div>
+          <div><strong>01</strong><span>Competitive programming platform</span></div>
+          <div><strong>∞</strong><span>Ways to inspect performance</span></div>
+        </section>
+
+        <section className="visualization-section" id="visualizations">
+          <div className="section-heading">
+            <div><div className="eyebrow">THE ANALYTICS WORKSPACE / 01—04</div><h2>Explore the <em>data.</em></h2></div>
+            <p>Each view highlights a different signal in the competitive programming journey. Interact with the charts to reveal the details behind the trends.</p>
+          </div>
+          <div className="visualization-grid">
+            {visualizations.map((item) => (
+              <article className={`visual-card ${item.className}`} key={item.number}>
+                <div className="visual-card-head">
+                  <span className="visual-number">{item.number}</span>
+                  <span className="visual-kicker">INTERACTIVE VIEW</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p className="visual-description">{item.description}</p>
+                <div className="chart-area">{item.component}</div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="about-section" id="about">
+          <div className="about-mark">CF<span>⌁</span></div>
+          <div><div className="eyebrow">ABOUT THE PROJECT</div><h2>More than a rating.<br /><em>A way to understand progress.</em></h2><p>CFLens brings together visualizations for contest performance, practice consistency, problem-solving distributions and submission behavior. It was created as a data visualization project using Codeforces data, React and D3/Nivo.</p></div>
+          <a className="button-primary" href="https://github.com/priet-ukani/CFLens" target="_blank" rel="noreferrer">Explore the code <span>↗</span></a>
+        </section>
+      </main>
+
+      <footer className="site-footer"><a className="brand" href="#top"><span className="brand-mark">CF</span><span>CFLens<span className="brand-dot">.</span></span></a><span>SEE BEYOND THE CODE · BUILT FOR THE CURIOUS</span><a href="https://github.com/priet-ukani/CFLens" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
     </div>
   );
 }

@@ -2517,21 +2517,13 @@ const data=[
 ]
 
 const TimeRangeChart = () => {
-    var itemHeight = window.screen.width > 500 ? 160 : 50;
-    var temp_height = window.screen.width > 500 ? '500px' : '180px';
-    var width_per = window.screen.width > 500 ? '95%' : '108%';
-    var margin_lef= window.screen.width > 500 ? 40 : 10;
-    var temp_bottom = window.screen.width > 768 ? 20 : 100;
-    console.log("INNER",window.screen.width);
-    if (window.screen.width < 820 && window.screen.width > 500)
-    {
-        console.log("OK");
-        temp_height = '300px';
-    }
-    // if (window.screen.width > 600)
-    //  temp_bottom= 1000 
+    var itemHeight = 160;
+    var temp_height = "430px";
+    var width_per = "100%";
+    var margin_lef = 30;
+    var temp_bottom = 70;
     return (
-    <div style={{ width: width_per, height: temp_height, backgroundColor: 'transparent' }}>
+    <div className="viz-frame time-frame" style={{ width: width_per, height: temp_height }}>
       <ResponsiveTimeRange
        data={data}
        from="2023-01-01"
