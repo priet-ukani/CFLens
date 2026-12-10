@@ -2519,7 +2519,7 @@ const data=[
 const TimeRangeChart = () => (
   <div className="cf-chart-frame-inner cf-time-range">
     <ResponsiveTimeRange
-      data={data2}
+      data={data}
       from="2023-01-01"
       to="2023-12-30"
       emptyColor="#263548"
